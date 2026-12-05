@@ -1,16 +1,79 @@
 version: 2
+multi-ecosystem-groups:
+  all-minor-and-patch:
+    schedule:
+      interval: weekly
+      day: monday
+      time: 06:00
+      timezone: UTC
 updates:
-- package-ecosystem: docker
-  directory: /
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 1
-  assignees:
-  - jsoehner
 - package-ecosystem: github-actions
   directory: /
   schedule:
     interval: daily
+  open-pull-requests-limit: 10
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: ci(deps)
+  groups:
+    gha-minor-and-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: docker
+  directories:
+  - /
+  - /dashboard
+  - /workloads/ca-signer
+  - /workloads/mtls-client
+  - /workloads/mtls-server
+  schedule:
+    interval: weekly
   open-pull-requests-limit: 5
   assignees:
   - jsoehner
+  commit-message:
+    prefix: chore(docker)
+  groups:
+    docker-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: docker-compose
+  directory: /
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: chore(docker)
+  groups:
+    docker-compose-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: pip
+  directory: /dashboard
+  multi-ecosystem-group: all-minor-and-patch
+  open-pull-requests-limit: 10
+  cooldown:
+    default-days: 4
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: chore(deps)
+  groups:
+    python-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
