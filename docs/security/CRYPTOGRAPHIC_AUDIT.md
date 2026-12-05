@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Python (13), Shell (5)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **90.9%** (20 of 22 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **91.3%** | 🟢 HIGH (2 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **87.0%** (20 of 23 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **87.5%** | 🟢 HIGH (3 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -46,6 +46,7 @@
 
 | Dependency Name | Version | Package URL (purl) | Status |
 |---|---|---|---|
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `docker` | 7.2.0 | `pkg:pypi/docker@7.2.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `orhun/git-cliff-action` | v4.9.1 | `pkg:github/orhun/git-cliff-action@v4.9.1` | 🟡 Unassimilated (No upstream CBOM) |
 
