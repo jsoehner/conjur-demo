@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Python (13), Shell (5)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **87.0%** (20 of 23 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **87.5%** | 🟢 HIGH (3 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **91.7%** (22 of 24 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **92.0%** | 🟢 HIGH (2 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -31,13 +31,13 @@
 
 | Component / Algorithm | Type / Primitive | Key Length / Curve | Recommended Target | Provenance / Context |
 |---|---|---|---|---|
-| **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / signature | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`init.sh:71`<br><sub><code>openssl genrsa -out certs/ca.key 2048 2>/dev/null</code></sub><br><br>`run_docker.sh:309`<br><sub><code>openssl genrsa -out certs/ca.key 2048 2>/dev/null</code></sub><br><br>`workloads/issuer-client/sidecar.sh:31`<br><sub><code>openssl genrsa -out $KEY_FILE.tmp 2048 2>/dev/null</code></sub> |
+| **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / signature | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`run_docker.sh:309`<br><sub><code>openssl genrsa -out certs/ca.key 2048 2>/dev/null</code></sub><br><br>`init.sh:71`<br><sub><code>openssl genrsa -out certs/ca.key 2048 2>/dev/null</code></sub><br><br>`workloads/issuer-client/sidecar.sh:31`<br><sub><code>openssl genrsa -out $KEY_FILE.tmp 2048 2>/dev/null</code></sub> |
 
 ### 🔒 Classical Symmetric & Digest Assets
 
 | Component Name | Primitive | Key Length | Quantum Resistance Assessment | Provenance / Location(s) |
 |---|---|---|---|---|
-| `SHA-256` | hash | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`init.sh:72`<br>`run_docker.sh:310`<br>`scripts/verify_oss_signatures.py:368`<br>`workloads/ca-signer/signer.py:47` |
+| `SHA-256` | hash | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`run_docker.sh:310`<br>`init.sh:72`<br>`scripts/verify_oss_signatures.py:368`<br>`workloads/ca-signer/signer.py:47` |
 | `TLS-1.3` | protocol | v1.3 | TLS 1.3 Transport (Enable hybrid X25519MLKEM768 via OpenSSL 3.5+) | First-Party Code (SAST/AST)<br>`workloads/mtls-server/app.py:69` |
 
 ### ⚠️ Unassimilated Third-Party Binaries & Cryptographic Blind Spots
@@ -46,7 +46,6 @@
 
 | Dependency Name | Version | Package URL (purl) | Status |
 |---|---|---|---|
-| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `docker` | 7.2.0 | `pkg:pypi/docker@7.2.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `orhun/git-cliff-action` | v4.9.1 | `pkg:github/orhun/git-cliff-action@v4.9.1` | 🟡 Unassimilated (No upstream CBOM) |
 
